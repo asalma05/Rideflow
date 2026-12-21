@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="965" viewBox="0 0 1850 965" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1A1A1A"/>
+    </marker>
+    <style>
+      .box{fill:#FFFDF7;stroke:#1A1A1A;stroke-width:1.5}
+      .t{font-size:15px;font-weight:700;fill:#1A1A1A}
+      .s{font-size:12.5px;fill:#3D3D3D}
+      .w{font-size:13px;fill:#FFFFFF}
+      .y{font-size:14px;font-weight:700;fill:#F7B500}
+      .col{font-size:14px;font-weight:700;fill:#1A1A1A;letter-spacing:1px}
+      .lane{font-size:13px;font-weight:700;fill:#1A1A1A;letter-spacing:2px}
+      .a{fill:none;stroke:#1A1A1A;stroke-width:1.8;marker-end:url(#arr)}
+    </style>
+  </defs>
+
+  <rect width="1850" height="965" fill="#F5F0E6"/>
+  <text x="40" y="50" font-size="28" font-weight="800" fill="#F7B500">RideFlow<tspan fill="#1A1A1A">&#160;— architecture de bout en bout (Microsoft Fabric)</tspan></text>
+  <text x="40" y="78" font-size="14" fill="#3D3D3D">Collecte → Ingestion → Stockage → Traitement → Analyse → Visualisation → Sécurité &amp; gouvernance · région North Europe · capacité d'essai FTL4</text>
+
+  <!-- lane bands -->
+  <rect x="10" y="125" width="1830" height="305" rx="12" fill="#EFE8D8"/>
+  <rect x="10" y="440" width="1830" height="130" rx="12" fill="#EFE8D8"/>
+  <rect x="10" y="600" width="1830" height="145" rx="12" fill="#EFE8D8"/>
+  <text class="lane" text-anchor="middle" transform="translate(33,277) rotate(-90)">BATCH</text>
+  <text class="lane" text-anchor="middle" transform="translate(33,505) rotate(-90)">ML</text>
+  <text class="lane" text-anchor="middle" transform="translate(33,672) rotate(-90)">TEMPS RÉEL</text>
+
+  <g transform="translate(50,0)">
+    <!-- column headers -->
+    <text class="col" x="40" y="112">1 · SOURCES</text>
+    <text class="col" x="380" y="112">2 · INGESTION</text>
+    <text class="col" x="690" y="112">3 · STOCKAGE &amp; TRAITEMENT</text>
+    <text class="col" x="1370" y="112">4 · CONSOMMATION</text>
+
+    <!-- ===== BATCH ===== -->
+    <rect class="box" x="40" y="145" width="290" height="80" rx="10"/>
+    <text class="t" x="55" y="175">NYC TLC — courses Yellow Taxi</text>
+    <text class="s" x="55" y="198">Parquet · janvier 2025 · 3,47 M lignes</text>
+
+    <rect class="box" x="40" y="240" width="290" height="80" rx="10"/>
+    <text class="t" x="55" y="270">NYC TLC — zones de taxi</text>
+    <text class="s" x="55" y="293">CSV · 265 zones (quartier, zone)</text>
+
+    <rect class="box" x="40" y="335" width="290" height="80" rx="10"/>
+    <text class="t" x="55" y="365">API Open-Meteo (archive)</text>
+    <text class="s" x="55" y="388">JSON · météo horaire NYC (temp., pluie, vent)</text>
+
+    <rect class="box" x="380" y="180" width="260" height="190" rx="10"/>
+    <rect x="380" y="180" width="260" height="34" rx="10" fill="#F7B500"/>
+    <rect x="380" y="200" width="260" height="14" fill="#F7B500"/>
+    <text class="t" x="395" y="203">Pipeline Data Factory</text>
+    <text class="t" x="395" y="240">pl_ingest_rideflow</text>
+    <text class="s" x="395" y="265">• 3 × Copier les données (HTTP)</text>
+    <text class="s" x="395" y="287">• puis notebook nb_silver_gold</text>
+    <text class="s" x="395" y="309">• planifié : chaque lundi 02:00</text>
+    <text class="s" x="395" y="331">• alerte e-mail si échec</text>
+    <text class="s" x="395" y="353">• durée totale ≈ 2 min</text>
+
+    <path class="a" d="M330 185 C 355 185 355 275 378 275"/>
+    <path class="a" d="M330 280 L378 278"/>
+    <path class="a" d="M330 375 C 355 375 355 280 378 280"/>
+
+    <!-- Lakehouse container -->
+    <rect x="690" y="130" width="630" height="290" rx="12" fill="#FFF3CC" stroke="#F7B500" stroke-width="2" stroke-dasharray="8 5"/>
+    <text class="t" x="705" y="155">Lakehouse lh_rideflow · OneLake · tables Delta (médaillon)</text>
+
+    <rect x="710" y="175" width="140" height="120" rx="10" fill="#FFFDF7" stroke="#B87333" stroke-width="2.5"/>
+    <text class="t" x="725" y="200" fill="#B87333">BRONZE</text>
+    <text class="s" x="725" y="224">Files/bronze</text>
+    <text class="s" x="725" y="245">trips · zones ·</text>
+    <text class="s" x="725" y="265">weather (brut)</text>
+
+    <rect x="870" y="175" width="140" height="120" rx="10" fill="#1A1A1A"/>
+    <text class="y" x="885" y="200">SPARK</text>
+    <text class="w" x="885" y="224">nb_silver_gold</text>
+    <text class="w" x="885" y="245">nettoyage,</text>
+    <text class="w" x="885" y="265">jointures, agrégats</text>
+
+    <rect x="1030" y="175" width="130" height="120" rx="10" fill="#FFFDF7" stroke="#8C8C8C" stroke-width="2.5"/>
+    <text class="t" x="1045" y="200" fill="#6E6E6E">SILVER</text>
+    <text class="s" x="1045" y="224">silver_trips</text>
+    <text class="s" x="1045" y="245">3,24 M courses</text>
+    <text class="s" x="1045" y="265">+ zones + météo</text>
+
+    <rect x="1180" y="175" width="125" height="120" rx="10" fill="#FFFDF7" stroke="#F7B500" stroke-width="3"/>
+    <text class="t" x="1193" y="200" fill="#C98F00">GOLD</text>
+    <text class="s" x="1193" y="224">gold_hourly_</text>
+    <text class="s" x="1193" y="243">demand</text>
+    <text class="s" x="1193" y="265">91 545 lignes</text>
+
+    <path class="a" d="M850 235 L868 235"/>
+    <path class="a" d="M1010 235 L1028 235"/>
+    <path class="a" d="M1160 235 L1178 235"/>
+    <path class="a" d="M640 275 C 675 275 675 235 708 235"/>
+
+    <text class="s" x="705" y="385">Règles qualité (Silver) : prix ≤ 0, distance = 0,</text>
+    <text class="s" x="705" y="404">durée &lt; 1 min ou &gt; 3 h, hors janvier → 233 429 lignes retirées (6,7 %)</text>
+
+    <!-- consumption -->
+    <rect class="box" x="1370" y="150" width="180" height="100" rx="10"/>
+    <text class="t" x="1385" y="177">Modèle sémantique</text>
+    <text class="s" x="1385" y="200">sm_rideflow</text>
+    <text class="s" x="1385" y="221">Direct Lake</text>
+    <text class="s" x="1385" y="240">3 mesures DAX</text>
+
+    <rect class="box" x="1580" y="150" width="180" height="100" rx="10"/>
+    <rect x="1580" y="150" width="180" height="8" rx="4" fill="#F7B500"/>
+    <text class="t" x="1595" y="180">Rapport Power BI</text>
+    <text class="s" x="1595" y="203">rpt_rideflow</text>
+    <text class="s" x="1595" y="224">2 KPI · 3 visuels</text>
+    <text class="s" x="1595" y="243">2 segments</text>
+
+    <path class="a" d="M1305 215 H1338 V200 H1368"/>
+    <path class="a" d="M1550 200 L1578 200"/>
+
+    <rect x="1370" y="275" width="390" height="135" rx="10" fill="#1A1A1A"/>
+    <text class="y" x="1385" y="300">Questions métier</text>
+    <text class="w" x="1385" y="326">Quand ? pic de demande vers 17 h–19 h</text>
+    <text class="w" x="1385" y="350">Où ? Midtown, Upper East Side, JFK</text>
+    <text class="w" x="1385" y="374">Météo ? ≈ +30 % de courses/heure</text>
+    <text class="w" x="1385" y="396">sous la pluie</text>
+
+    <!-- ===== ML ===== -->
+    <text class="s" x="40" y="490">Découpage temporel, sans fuite de données :</text>
+    <text class="s" x="40" y="511">entraînement 1–24 janv. · test 25–31 janv.</text>
+    <text class="s" x="40" y="532">Baseline : moyenne historique zone × heure</text>
+
+    <path class="a" d="M1242 295 L1242 458"/>
+
+    <rect x="1110" y="460" width="210" height="95" rx="10" fill="#1A1A1A"/>
+    <text class="y" x="1125" y="485">nb_ml_demand</text>
+    <text class="w" x="1125" y="508">Random Forest</text>
+    <text class="w" x="1125" y="529">MLflow : exp_rideflow_demand</text>
+
+    <rect class="box" x="1370" y="460" width="180" height="95" rx="10"/>
+    <text class="t" x="1385" y="485">Modèle enregistré</text>
+    <text class="s" x="1385" y="507">rideflow_demand_model v2</text>
+    <text class="s" x="1385" y="528">MAE 11,3 vs baseline 11,5</text>
+
+    <rect class="box" x="1580" y="460" width="180" height="95" rx="10"/>
+    <text class="t" x="1595" y="485">gold_predictions</text>
+    <text class="s" x="1595" y="507">réel vs prédit (Delta)</text>
+    <text class="s" x="1595" y="528">21 372 lignes</text>
+
+    <path class="a" d="M1320 507 L1368 507"/>
+    <path class="a" d="M1550 507 L1578 507"/>
+
+    <!-- ===== STREAMING ===== -->
+    <rect class="box" x="40" y="628" width="290" height="90" rx="10"/>
+    <text class="t" x="55" y="656">Échantillon Yellow Taxi (Fabric)</text>
+    <text class="s" x="55" y="679">événements JSON continus</text>
+    <text class="s" x="55" y="700">≈ 2 000 courses / minute</text>
+
+    <rect class="box" x="380" y="628" width="260" height="90" rx="10"/>
+    <rect x="380" y="628" width="8" height="90" rx="4" fill="#F7B500"/>
+    <text class="t" x="398" y="656">Eventstream</text>
+    <text class="s" x="398" y="679">es_rideflow</text>
+    <text class="s" x="398" y="700">ingestion continue, sans code</text>
+
+    <rect class="box" x="690" y="628" width="300" height="90" rx="10"/>
+    <text class="t" x="705" y="656">Eventhouse eh_rideflow</text>
+    <text class="s" x="705" y="679">base KQL · table taxi_stream</text>
+    <text class="s" x="705" y="700">rétention conseillée : 7 jours</text>
+
+    <rect class="box" x="1030" y="628" width="290" height="90" rx="10"/>
+    <text class="t" x="1045" y="656">Requêtes KQL (queryset)</text>
+    <text class="s" x="1045" y="679">courses et revenu par fenêtre de 1 min</text>
+    <text class="s" x="1045" y="700">détection de pics par zone (5 min)</text>
+
+    <rect x="1370" y="628" width="390" height="90" rx="10" fill="#1A1A1A"/>
+    <text class="y" x="1385" y="656">Supervision temps réel</text>
+    <text class="w" x="1385" y="680">pic de demande dans une zone</text>
+    <text class="w" x="1385" y="702">→ repositionner les chauffeurs</text>
+
+    <path class="a" d="M330 673 L378 673"/>
+    <path class="a" d="M640 673 L688 673"/>
+    <path class="a" d="M990 673 L1028 673"/>
+    <path class="a" d="M1320 673 L1368 673"/>
+  </g>
+
+  <!-- ===== SECURITY ===== -->
+  <rect x="10" y="765" width="1830" height="185" rx="12" fill="#1A1A1A"/>
+  <text x="40" y="800" font-size="18" font-weight="800" fill="#F7B500" letter-spacing="1">SÉCURITÉ &amp; GOUVERNANCE (transverse à toutes les couches)</text>
+
+  <text class="y" x="40" y="832">Démontré dans Fabric</text>
+  <text class="w" x="40" y="858">• Entra ID · rôles de l'espace Admin / Contributeur / Lecteur (moindre privilège)</text>
+  <text class="w" x="40" y="882">• Alertes e-mail aux 4 membres en cas d'échec du pipeline planifié</text>
+  <text class="w" x="40" y="906">• Lignage des données de bout en bout (vue de lignage de l'espace)</text>
+  <text class="w" x="40" y="930">• Approbation « Promu » : lh_rideflow et sm_rideflow</text>
+
+  <text class="y" x="960" y="832">Conçu et documenté</text>
+  <text class="w" x="960" y="858">• Key Vault pour les secrets : aucun secret dans le code (sources publiques sans clé)</text>
+  <text class="w" x="960" y="882">• Purview : localisation et tarifs classés « Confidentiel » (étiquettes désactivées sur le tenant)</text>
+  <text class="w" x="960" y="906">• Azure Policy : région autorisée North Europe + tags obligatoires (projet, owner)</text>
+  <text class="w" x="960" y="930">• Chiffrement au repos (OneLake) et en transit (HTTPS) · nettoyage après la démo</text>
+</svg>
