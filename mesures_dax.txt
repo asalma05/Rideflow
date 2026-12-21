@@ -1,0 +1,17 @@
+RideFlow — mesures DAX du modèle sémantique sm_rideflow (table gold_hourly_demand, mode Direct Lake)
+
+Total courses = SUM(gold_hourly_demand[trips])
+
+Revenu par course = DIVIDE(SUM(gold_hourly_demand[revenue]), SUM(gold_hourly_demand[trips]))
+    -> format : devise ($), 2 décimales
+
+Courses par heure = DIVIDE(SUM(gold_hourly_demand[trips]), DISTINCTCOUNT(gold_hourly_demand[pickup_hour]))
+    -> sert à comparer Pluie et Sec honnêtement (il y a beaucoup plus d'heures sèches)
+
+Rapport rpt_rideflow
+- KPI : Total courses, Revenu par course
+- Courbe : Total courses par hour_of_day
+- Histogramme : Courses par heure par weather_condition
+- Barres : Total courses par zone (top 10)
+- Segments : borough, pickup_date
+- Thème : fond #F5F0E6, cartes #FFFDF7, jaune #F7B500, texte #1A1A1A

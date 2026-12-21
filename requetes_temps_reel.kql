@@ -1,0 +1,29 @@
+// RideFlow — requêtes temps réel
+// Base KQL : eh_rideflow — table : taxi_stream (alimentée par l'Eventstream es_rideflow)
+// Note : l'échantillon Fabric rejoue des courses de 2022, on utilise donc
+// ingestion_time() = l'heure d'arrivée de l'événement chez nous.
+
+// 0) Vérifier que les données arrivent (le nombre doit augmenter)
+taxi_stream
+| count
+
+// 1) Courses et revenu par minute (fenêtre de temps de 1 minute)
+taxi_stream
+| where ingestion_time() > ago(30m)
+| summarize courses = count(),
+            revenu  = round(sum(todouble(total_amount)), 2)
+          by minute = bin(ingestion_time(), 1m)
+| order by minute desc
+
+// 2) Détection des pics de demande par zone (5 dernières minutes)
+//    Une zone est en "PIC" si elle a plus de 3 fois la moyenne des zones.
+let recent = taxi_stream
+    | where ingestion_time() > ago(5m)
+    | summarize courses = count() by PULocationID;
+let moyenne = toscalar(recent | summarize avg(courses));
+recent
+| extend statut = iff(courses > 3 * moyenne, "PIC", "normal")
+| top 10 by courses
+
+// 3) (Optionnel) Politique de rétention de 7 jours sur les événements bruts
+// .alter-merge table taxi_stream policy retention softdelete = 7d
