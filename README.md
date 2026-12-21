@@ -1,4 +1,4 @@
-# 🚕 RideFlow — demande de taxis à New York sur Microsoft Fabric
+#  RideFlow — demande de taxis à New York sur Microsoft Fabric
 
 Projet de groupe du module **Design of Cloud Data-Driven Applications** (UIR, 2026–2027), encadré par **Pr. Ibrahim Rahhal**.
 
